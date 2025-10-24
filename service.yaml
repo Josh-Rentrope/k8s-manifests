@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: react-k8s-demo-svc
+spec:
+  # Use LoadBalancer for cloud providers (like DigitalOcean)
+  # This will provision a public-facing load balancer
+  type: LoadBalancer
+  selector:
+    app: react-k8s-demo
+  ports:
+    - protocol: TCP
+      # Public-facing port
+      port: 80
+      # Internal pod port (Nginx)
+      targetPort: 80

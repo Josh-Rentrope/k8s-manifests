@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: react-k8s-demo
+  labels:
+    app: react-k8s-demo
+spec:
+  # Start with 3 pods
+  replicas: 3
+  selector:
+    matchLabels:
+      app: react-k8s-demo
+  template:
+    metadata:
+      labels:
+        app: react-k8s-demo
+    spec:
+      containers:
+      - name: react-k8s-demo
+      
+        image: docker.io/jrentrope/react-k8s-demo:latest
+        
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 80
